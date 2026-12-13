@@ -11,8 +11,10 @@ window.Nav = function () {
   ];
   return `
   <header class="nav" id="nav">
-    <a class="nav__brand" href="#home" aria-label="${U.esc(person.brand)} home">${U.esc(person.handle.toUpperCase())}</a>
-    <nav class="nav__links" aria-label="Primary">
+    <a class="nav__brand" href="#home" aria-label="${U.esc(person.brand)} home">
+  <img class="nav__profile" src="assets/images/profile.jpeg" alt="">
+  <span>${U.esc(person.handle.toUpperCase())}</span>
+</a><nav class="nav__links" aria-label="Primary">
       <span class="nav__pill" aria-hidden="true"></span>
       ${links.map(([id, label]) => `<a href="#${id}" data-nav="${id}">${label}</a>`).join("")}
     </nav>
