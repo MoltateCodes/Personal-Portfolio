@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Moltate logo mark">
+  <rect width="200" height="200" rx="36" fill="#0b0b10"/>
+  <circle cx="140" cy="58" r="14" fill="#f2c46b"/>
+  <path d="M40 160 V50 L100 120 L160 50 V160" fill="none" stroke="#f2c46b" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

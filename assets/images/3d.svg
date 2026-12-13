@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="3D render placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9ecf5"/><stop offset="1" stop-color="#c9cfe3"/></linearGradient>
+    <linearGradient id="cube1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d6bff"/><stop offset="1" stop-color="#1a2b8a"/></linearGradient>
+    <linearGradient id="cube2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fa3"/><stop offset="1" stop-color="#8a1a55"/></linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <ellipse cx="600" cy="600" rx="380" ry="60" fill="#000" opacity=".12"/>
+  <g transform="translate(420 260)"><path d="M0 60L120 0L240 60L240 200L120 260L0 200Z" fill="url(#cube1)"/><path d="M0 60L120 120L240 60L120 0Z" fill="#fff" opacity=".25"/><path d="M120 120V260L0 200V60Z" fill="#000" opacity=".15"/></g>
+  <g transform="translate(700 340)"><path d="M0 40L90 0L180 40L180 150L90 190L0 150Z" fill="url(#cube2)"/><path d="M0 40L90 80L180 40L90 0Z" fill="#fff" opacity=".25"/></g>
+  <text x="600" y="690" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" letter-spacing="6" fill="#444">REPLACE WITH YOUR BLENDER RENDERS</text>
+</svg>
