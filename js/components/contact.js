@@ -26,10 +26,53 @@ window.Contact = function () {
           <small class="err" data-for="f-email" role="alert"></small>
         </div>
         <div class="field">
-          <label for="f-subject">Subject</label>
-          <input id="f-subject" name="subject" type="text" required minlength="3" maxlength="120">
-          <small class="err" data-for="f-subject" role="alert"></small>
-        </div>
+  <label>What do you need help with?</label>
+  <p class="field__hint">Select one or more services.</p>
+
+  <div class="contact-services">
+    <label class="service-option">
+      <input type="checkbox" name="subject" value="Web Development">
+      <span>Web Development</span>
+    </label>
+
+    <label class="service-option">
+      <input type="checkbox" name="subject" value="Software Development">
+      <span>Software Development</span>
+    </label>
+
+    <label class="service-option">
+      <input type="checkbox" name="subject" value="App Development">
+      <span>App Development</span>
+    </label>
+
+    <label class="service-option">
+      <input type="checkbox" name="subject" value="Game Development">
+      <span>Game Development</span>
+    </label>
+
+    <label class="service-option">
+      <input type="checkbox" name="subject" value="3D Modelling and Animation">
+      <span>3D Modelling & Animation</span>
+    </label>
+
+    <label class="service-option">
+      <input type="checkbox" name="subject" value="Video Editing and Motion Graphics">
+      <span>Video Editing & Motion Graphics</span>
+    </label>
+
+    <label class="service-option">
+      <input type="checkbox" name="subject" value="AI and Machine Learning">
+      <span>AI / Machine Learning</span>
+    </label>
+
+    <label class="service-option">
+      <input type="checkbox" name="subject" value="Other Custom Project">
+      <span>Other / Custom Project</span>
+    </label>
+  </div>
+
+  <small class="err" data-for="f-subject" role="alert"></small>
+</div>
         <div class="field">
           <label for="f-message">Message</label>
           <textarea id="f-message" name="message" rows="6" required minlength="10" maxlength="2000"></textarea>
@@ -56,23 +99,47 @@ window.ContactForm = {
     const rules = {
       "f-name": (v) => (v.trim().length < 2 ? "Please enter your name." : ""),
       "f-email": (v) => (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "Please enter a valid email address." : ""),
-      "f-subject": (v) => (v.trim().length < 3 ? "Please add a subject." : ""),
+      "f-subject": () =>
+  form.querySelectorAll('input[name="subject"]:checked').length === 0
+    ? "Please select at least one service."
+    : "",
       "f-message": (v) => (v.trim().length < 10 ? "Message should be at least 10 characters." : ""),
     };
 
     const check = (id) => {
-      const input = document.getElementById(id);
-      const msg = rules[id](input.value);
-      form.querySelector(`.err[data-for="${id}"]`).textContent = msg;
-      input.setAttribute("aria-invalid", msg ? "true" : "false");
-      return !msg;
-    };
+  const input = document.getElementById(id);
+
+  const msg = id === "f-subject"
+    ? rules[id]()
+    : rules[id](input.value);
+
+  form.querySelector(`.err[data-for="${id}"]`).textContent = msg;
+
+  if (id === "f-subject") {
+    form.querySelectorAll('input[name="subject"]').forEach((el) => {
+      el.setAttribute("aria-invalid", msg ? "true" : "false");
+    });
+  } else {
+    input.setAttribute("aria-invalid", msg ? "true" : "false");
+  }
+
+  return !msg;
+};
 
     Object.keys(rules).forEach((id) => {
-      const el = document.getElementById(id);
-      el.addEventListener("blur", () => check(id));
-      el.addEventListener("input", () => el.getAttribute("aria-invalid") === "true" && check(id));
+  if (id === "f-subject") {
+    form.querySelectorAll('input[name="subject"]').forEach((el) => {
+      el.addEventListener("change", () => check(id));
     });
+    return;
+  }
+
+  const el = document.getElementById(id);
+  el.addEventListener("blur", () => check(id));
+  el.addEventListener("input", () =>
+    el.getAttribute("aria-invalid") === "true" && check(id)
+  );
+});
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -87,7 +154,11 @@ window.ContactForm = {
       if (form.website.value) return; // bot
 
       if (!configured()) {
-        const s = encodeURIComponent(form.subject.value);
+        const s = encodeURIComponent(
+  [...form.querySelectorAll('input[name="subject"]:checked')]
+    .map((el) => el.value)
+    .join(", ")
+);
         const b = encodeURIComponent(`${form.message.value}\n\n— ${form.from_name.value} (${form.from_email.value})`);
         status.innerHTML = `Email sending isn't configured yet (add EmailJS keys in <code>js/config.js</code>). You can <a href="mailto:${U.esc(SITE.contact.email)}?subject=${s}&body=${b}">send this via your email app</a> instead.`;
         status.classList.add("is-error");
@@ -102,7 +173,9 @@ window.ContactForm = {
         await emailjs.send(cfg.serviceId, cfg.templateId, {
           from_name: form.from_name.value.trim(),
           from_email: form.from_email.value.trim(),
-          subject: form.subject.value.trim(),
+          subject: [...form.querySelectorAll('input[name="subject"]:checked')]
+  .map((el) => el.value)
+  .join(", "),
           message: form.message.value.trim(),
         });
         form.reset();

@@ -20,8 +20,8 @@ window.Hero = function () {
       (p, i) => `
       <a class="hcard hcard--${i + 1}" href="#work" aria-label="View project: ${U.esc(p.title)}">
         <span class="hcard__in">
-          <img src="${U.esc(p.image)}" alt="" loading="eager" decoding="async">
-          <span class="hcard__meta"><b>${U.esc(p.title)}</b><small>${U.esc(p.category.split("/")[0].trim())}</small></span>
+          <img src="${U.esc(i === 1 ? "images/socialacc.png" : p.image)}" alt="" loading="eager" decoding="async">
+          
         </span>
       </a>`
     )

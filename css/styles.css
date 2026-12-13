@@ -1927,3 +1927,53 @@ html.lenis body {
     height: 46px;
   }
 }
+/* Contact service selection */
+.field__hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin: -8px 0 14px;
+}
+
+.contact-services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.service-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: border-color .25s, background .25s;
+}
+
+.service-option:hover {
+  border-color: var(--blue);
+}
+
+.service-option:has(input:checked) {
+  border-color: var(--blue);
+  background: rgba(70, 120, 255, .08);
+}
+
+.service-option input {
+  accent-color: var(--blue);
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.service-option span {
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .contact-services {
+    grid-template-columns: 1fr;
+  }
+}

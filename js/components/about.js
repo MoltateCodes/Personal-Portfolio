@@ -3,7 +3,7 @@ window.About = function () {
   return `
   <section class="section about" id="about" aria-labelledby="about-h">
     <div class="wrap about__grid">
-      <p class="eyebrow reveal">( About )</p>
+      <p class="eyebrow reveal">About</p>
       <h2 class="display about__title" id="about-h" data-split>${U.esc(about.heading)}</h2>
       <div class="about__text reveal">
         ${about.paragraphs.map((p) => `<p>${U.esc(p)}</p>`).join("")}

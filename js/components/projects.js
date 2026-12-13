@@ -52,7 +52,7 @@ window.ProjectModal = {
       .map((g) =>
         g.type === "video"
           ? `<video controls preload="metadata" src="${U.esc(g.src)}" aria-label="${U.esc(g.alt || "")}"></video>`
-          : `<img src="${U.esc(g.src)}" alt="${U.esc(g.alt || "")}" loading="lazy">`
+          : `<img src="${U.esc(g.src)}" alt="${U.esc(g.alt || "")}" loading="lazy">`,
       )
       .join("");
     root.innerHTML = `
@@ -76,7 +76,11 @@ window.ProjectModal = {
     </div>`;
     document.body.classList.add("no-scroll");
     const panel = root.querySelector(".modal__panel");
-    gsap.fromTo(panel, { y: 40, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" });
+    gsap.fromTo(
+      panel,
+      { y: 40, opacity: 0, scale: 0.97 },
+      { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" },
+    );
     const close = () => {
       root.innerHTML = "";
       document.body.classList.remove("no-scroll");
@@ -85,7 +89,9 @@ window.ProjectModal = {
     };
     const onKey = (e) => e.key === "Escape" && close();
     document.addEventListener("keydown", onKey);
-    root.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", close));
+    root
+      .querySelectorAll("[data-close]")
+      .forEach((b) => b.addEventListener("click", close));
     root.querySelector(".modal__close").focus();
   },
 };

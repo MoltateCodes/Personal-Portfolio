@@ -96,7 +96,7 @@ window.SITE = {
   },
 
   /* ---------- Hero floating preview cards (project ids from `projects`) ---------- */
-  heroCards: ["lostsignal", "ai-chatbot", "portfolio-site"],
+  heroCards: ["lostsignal", "portfolio-site", "ai-chatbot"],
 
   /* ---------- About ---------- */
   about: {
