@@ -93,9 +93,7 @@ window.ContactForm = {
     const form = document.getElementById("contact-form");
     if (!form) return;
     const status = document.getElementById("form-status");
-    const cfg = SITE.contact.emailjs;
-    const configured = () => ![cfg.publicKey, cfg.serviceId, cfg.templateId].some((v) => !v || v.startsWith("YOUR_"));
-
+    
     const rules = {
       "f-name": (v) => (v.trim().length < 2 ? "Please enter your name." : ""),
       "f-email": (v) => (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "Please enter a valid email address." : ""),
@@ -141,53 +139,63 @@ window.ContactForm = {
   );
 });
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      status.className = "form__status";
-      const ok = Object.keys(rules).map(check).every(Boolean);
-      if (!ok) {
-        status.textContent = "Please fix the highlighted fields.";
-        status.classList.add("is-error");
-        form.querySelector('[aria-invalid="true"]')?.focus();
-        return;
-      }
-      if (form.website.value) return; // bot
+    
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-      if (!configured()) {
-        const s = encodeURIComponent(
-  [...form.querySelectorAll('input[name="subject"]:checked')]
-    .map((el) => el.value)
-    .join(", ")
-);
-        const b = encodeURIComponent(`${form.message.value}\n\n— ${form.from_name.value} (${form.from_email.value})`);
-        status.innerHTML = `Email sending isn't configured yet (add EmailJS keys in <code>js/config.js</code>). You can <a href="mailto:${U.esc(SITE.contact.email)}?subject=${s}&body=${b}">send this via your email app</a> instead.`;
-        status.classList.add("is-error");
-        return;
-      }
+  status.className = "form__status";
 
-      const btn = form.querySelector("button[type=submit]");
-      btn.disabled = true;
-      btn.querySelector(".btn__t").textContent = "Sending…";
-      try {
-        emailjs.init({ publicKey: cfg.publicKey });
-        await emailjs.send(cfg.serviceId, cfg.templateId, {
-          from_name: form.from_name.value.trim(),
-          from_email: form.from_email.value.trim(),
-          subject: [...form.querySelectorAll('input[name="subject"]:checked')]
-  .map((el) => el.value)
-  .join(", "),
-          message: form.message.value.trim(),
-        });
-        form.reset();
-        status.textContent = "Thanks — your message has been sent.";
-        status.classList.add("is-ok");
-      } catch (err) {
-        status.textContent = "Something went wrong sending your message. Please try again or email me directly.";
-        status.classList.add("is-error");
-      } finally {
-        btn.disabled = false;
-        btn.querySelector(".btn__t").textContent = "Send Message →";
+  const ok = Object.keys(rules).map(check).every(Boolean);
+
+  if (!ok) {
+    status.textContent = "Please fix the highlighted fields.";
+    status.classList.add("is-error");
+    form.querySelector('[aria-invalid="true"]')?.focus();
+    return;
+  }
+
+  if (form.elements.website.value) return; // Bot protection
+
+  const btn = form.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  btn.querySelector(".btn__t").textContent = "Sending…";
+
+  try {
+    const formData = new FormData(form);
+
+    // Combine selected services into one readable value
+    const selectedServices = [
+      ...form.querySelectorAll('input[name="subject"]:checked')
+    ].map((el) => el.value).join(", ");
+
+    formData.set("subject", selectedServices);
+
+    const response = await fetch("https://formspree.io/f/mwllpnqe", {
+      method: "POST",
+      body: formData,
+      headers: {
+        Accept: "application/json"
       }
     });
+
+    if (!response.ok) {
+      throw new Error("Form submission failed");
+    }
+
+    form.reset();
+
+    status.textContent = "Thanks — your message has been sent successfully.";
+    status.classList.add("is-ok");
+
+  } catch (err) {
+    status.textContent = "Unable to send your message. Please try again or email me directly.";
+    status.classList.add("is-error");
+
+  } finally {
+    btn.disabled = false;
+    btn.querySelector(".btn__t").textContent = "Send Message →";
+  }
+});
+
   },
 };
