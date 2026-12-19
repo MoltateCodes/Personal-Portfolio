@@ -1,3 +1,5 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MOLTATE</title>
 <meta
   name="claude:search"
@@ -359,27 +361,54 @@
   .nav a:hover::after {
     transform: scaleX(1);
   }
-  .progress {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 2px;
-    background: var(--accent);
-    transform: scaleX(var(--p, 0));
-    transform-origin: left;
-  }
-  .menu {
-    display: none;
-    width: 44px;
-    height: 44px;
-    align-items: center;
-    justify-content: center;
-    background: none;
-    border: 1px solid var(--line-strong);
-    cursor: pointer;
-    font-size: 18px;
-  }
+ .menu {
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--line-strong);
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.menu svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--fg);
+  display: block;
+}
+.menu-lines {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 22px;
+  height: 22px;
+}
+
+.menu-lines span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--fg);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menu.is-on .menu-lines span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu.is-on .menu-lines span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu.is-on .menu-lines span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
   .mnav {
     position: absolute;
     left: 0;
@@ -2048,17 +2077,24 @@
     }
   }
   @media (max-width: 760px) {
-    .nav,
-    .hire {
-      display: none;
-    }
-    .menu {
-      display: inline-flex;
-    }
-    .bar {
-      height: 68px;
-    }
+  .nav,
+  .hire {
+    display: none;
   }
+
+  .menu {
+    display: inline-flex;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .bar {
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
   @media (max-width: 520px) {
     .strip {
       grid-template-columns: 1fr;
@@ -2246,13 +2282,14 @@
       aria-controls="mnav"
       aria-label="Open menu"
     >
-      <span class="ico2"
-        ><span class="a"><i data-lucide="menu"></i></span
-        ><span class="b"><i data-lucide="x"></i></span
-      ></span>
+      <span class="menu-lines">
+  <span></span>
+  <span></span>
+  <span></span>
+</span>
     </button>
   </div>
-  <div class="progress" id="progress"></div>
+  
   <div class="mnav grid-rows" id="mnav">
     <div class="inner">
       <div class="wrap">
@@ -4013,11 +4050,10 @@
       wmUpdate();
     });
 
-    /* scroll: header shrink, progress, section titles gain weight */
-    var head = $("#top"),
-      prog = $("#progress"),
-      vws = $$("[data-vw]"),
-      tick = false;
+    /* scroll: header shrink, section titles gain weight */
+var head = $("#top"),
+  vws = $$("[data-vw]"),
+  tick = false;
     function vwUpdate() {
       var vh = window.innerHeight;
       vws.forEach(function (el) {
@@ -4035,7 +4071,6 @@
         var y0 = window.scrollY,
           max = root.scrollHeight - window.innerHeight;
         head.classList.toggle("scrolled", y0 > 40);
-        prog.style.setProperty("--p", max > 0 ? (y0 / max).toFixed(4) : 0);
         wmUpdate();
         vwUpdate();
       });
