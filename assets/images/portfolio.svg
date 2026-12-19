@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Portfolio website placeholder">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d4dff"/><stop offset=".5" stop-color="#1a1f4a"/><stop offset="1" stop-color="#ff2f8a"/></linearGradient></defs>
-  <rect width="1200" height="750" fill="#f4f5f8"/>
-  <g stroke="#d5d8e2" stroke-width="2"><path d="M0 560H1200M0 620H1200M0 700H1200"/><path d="M600 480L-200 750M600 480L200 750M600 480L600 750M600 480L1000 750M600 480L1400 750"/></g>
-  <text x="600" y="330" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="190" fill="url(#g)">MOLTATE</text>
-  <text x="600" y="400" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" letter-spacing="6" fill="#555">REPLACE WITH WEBSITE SCREENSHOTS</text>
-</svg>
