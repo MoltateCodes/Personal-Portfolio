@@ -1648,6 +1648,7 @@
     color: var(--fg);
     font-size: 14px;
   }
+
   .err li::before {
     content: "";
     display: inline-block;
@@ -1656,6 +1657,13 @@
     margin-right: 10px;
     background: var(--accent);
   }
+  .err.success ul {
+  color: #70d6a0;
+}
+
+.err.success li::before {
+  background: #70d6a0;
+}
   .out {
     margin-top: 26px;
   }
@@ -3200,7 +3208,7 @@
               <div class="inner"><ul id="err-list"></ul></div>
             </div>
             <button class="btn primary" type="submit">
-              Build my brief
+              Send Project Request
               <span class="arr"><i data-lucide="arrow-up-right"></i></span>
             </button>
           </form>
@@ -4065,513 +4073,124 @@
         t.classList.add("in");
       });
 
-    /* brief form */
-    var form = $("#brief"),
-      errBox = $("#err"),
-      errList = $("#err-list"),
-      out = $("#out"),
-      pre = $("#brief-text"),
-      copyBtn = $("#copy");
-    function shake(el) {
-      el.classList.remove("shake");
-      void el.offsetWidth;
-      el.classList.add("shake");
-    }
-    $$(".field input,.field textarea").forEach(function (i) {
-      i.addEventListener("input", function () {
-        i.closest(".field").classList.remove("bad");
-      });
-    });
-    $$("#svcs input").forEach(function (i) {
-      i.addEventListener("change", function () {
-        $("#svcs").classList.remove("bad");
-      });
-    });
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var name = $("#f-name"),
-        mail = $("#f-mail"),
-        msg = $("#f-msg"),
-        sel = $$("#svcs input:checked"),
-        errs = [],
-        bad = [];
-      $$(".bad").forEach(function (b) {
-        b.classList.remove("bad");
-      });
-      if (!sel.length) {
-        errs.push("Pick at least one service.");
-        bad.push($("#svcs"));
-      }
-      if (!name.value.trim()) {
-        errs.push("Add your name.");
-        bad.push(name.closest(".field"));
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())) {
-        errs.push("Add an email address in the form name@example.com.");
-        bad.push(mail.closest(".field"));
-      }
-      if (msg.value.trim().length < 10) {
-        errs.push("Describe the project in a sentence or two.");
-        bad.push(msg.closest(".field"));
-      }
-      if (errs.length) {
-        errList.innerHTML = errs
-          .map(function (t) {
-            return "<li>" + esc(t) + "</li>";
-          })
-          .join("");
-        errBox.classList.add("open");
-        out.classList.remove("open");
-        bad.forEach(function (b) {
-          b.classList.add("bad");
-          shake(b);
-        });
-        return;
-      }
-      errBox.classList.remove("open");
-      pre.textContent =
-        "MOLTATE project brief\nFrom: " +
-        name.value.trim() +
-        " <" +
-        mail.value.trim() +
-        ">\nNeeds: " +
-        sel
-          .map(function (i) {
-            return i.dataset.label;
-          })
-          .join(", ") +
-        "\n\nDetails:\n" +
-        msg.value.trim() +
-        selectionText();
-      out.classList.add("open");
-      copyBtn.classList.remove("is-on");
-    });
-    copyBtn.addEventListener("click", function () {
-      var text = pre.textContent;
-      function done() {
-        copyBtn.classList.add("is-on");
-        setTimeout(function () {
-          copyBtn.classList.remove("is-on");
-        }, 1800);
-      }
-      function fallback() {
-        var r = document.createRange();
-        r.selectNodeContents(pre);
-        var s = window.getSelection();
-        s.removeAllRanges();
-        s.addRange(r);
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText)
-        navigator.clipboard.writeText(text).then(done).catch(fallback);
-      else fallback();
+    
+/* brief form */
+var form = $("#brief"),
+  errBox = $("#err"),
+  errList = $("#err-list"),
+  submitBtn = form.querySelector('button[type="submit"]');
+
+function shake(el) {
+  el.classList.remove("shake");
+  void el.offsetWidth;
+  el.classList.add("shake");
+}
+
+$$(".field input,.field textarea").forEach(function (i) {
+  i.addEventListener("input", function () {
+    i.closest(".field").classList.remove("bad");
+  });
+});
+
+$("#svcs").querySelectorAll("input").forEach(function (i) {
+  i.addEventListener("change", function () {
+    $("#svcs").classList.remove("bad");
+  });
+});
+
+form.addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  var name = $("#f-name"),
+    mail = $("#f-mail"),
+    msg = $("#f-msg"),
+    sel = $$("#svcs input:checked"),
+    errs = [],
+    bad = [];
+
+  $$(".bad").forEach(function (b) {
+    b.classList.remove("bad");
+  });
+
+  errBox.classList.remove("success", "open");
+
+  if (!sel.length) {
+    errs.push("Pick at least one service.");
+    bad.push($("#svcs"));
+  }
+
+  if (!name.value.trim()) {
+    errs.push("Add your name.");
+    bad.push(name.closest(".field"));
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())) {
+    errs.push("Enter a valid email address.");
+    bad.push(mail.closest(".field"));
+  }
+
+  if (msg.value.trim().length < 10) {
+    errs.push("Describe your project in at least 10 characters.");
+    bad.push(msg.closest(".field"));
+  }
+
+  if (errs.length) {
+    errList.innerHTML = errs
+      .map(function (t) {
+        return "<li>" + esc(t) + "</li>";
+      })
+      .join("");
+
+    errBox.classList.add("open");
+
+    bad.forEach(function (b) {
+      b.classList.add("bad");
+      shake(b);
     });
 
-    /* pricing: price list, estimate, discounts */
-    var PR = [
-      {
-        id: "web",
-        name: "Website development",
-        items: [
-          ["Landing Page", 7999],
-          ["Personal Portfolio Website", 9999],
-          ["Small Business Website", 14999],
-          ["Professional Website (5–8 pages)", 24999],
-          ["Custom Interactive Website", 29999, 49999],
-          ["E-commerce Website", 35000, 60000],
-        ],
-        extras: [
-          ["Extra Page", 1500],
-          ["Website Redesign", 5000, 15000],
-          ["Contact Form Integration", 1500],
-          ["WhatsApp Integration", 1000],
-          ["SEO Setup", 2000],
-          ["Website Maintenance", 1500, null, "m"],
-        ],
-      },
-      {
-        id: "desktop",
-        name: "Desktop software",
-        items: [
-          ["Basic Desktop Utility", 8999],
-          ["Student Management Software", 19999],
-          ["Inventory Management Software", 19999],
-          ["Billing Software", 19999],
-          ["Employee Management Software", 24999],
-          ["Custom Desktop Application", 25000, 60000, "+"],
-        ],
-        extras: [
-          ["Database Integration", 3000],
-          ["Login System", 2500],
-          ["PDF Report Generation", 2000],
-          ["Excel Export", 2000],
-          ["Advanced Dashboard", 3000],
-          ["Software Maintenance", 2000, null, "m"],
-        ],
-      },
-      {
-        id: "ai",
-        name: "AI development and integration",
-        items: [
-          ["Basic AI Chatbot", 9999],
-          ["Website AI Chatbot", 12999],
-          ["Local AI Desktop Assistant", 19999],
-          ["Document Processing Automation", 12000],
-          ["AI-Powered Application", 25000, 50000],
-          ["Computer Vision Prototype", 15000, 30000],
-        ],
-        extras: [
-          ["AI API Integration", 3000],
-          ["Chat History System", 2000],
-          ["Local Model Setup", 3000],
-          ["AI Feature Integration", 3000, 8000],
-        ],
-      },
-      {
-        id: "game",
-        name: "Game development",
-        items: [
-          ["Character Controller", 3999],
-          ["Player Movement System", 3000],
-          ["Basic Game UI/HUD", 4999],
-          ["Gameplay Mechanic", 3999],
-          ["Animation Integration", 2500],
-          ["Unity Game Prototype", 15000, 25000],
-          ["Small Game Development", 25000, 50000, "+"],
-        ],
-        extras: [],
-      },
-      {
-        id: "3d",
-        name: "3D modelling and animation",
-        items: [
-          ["Simple Low-Poly Model", 1500],
-          ["Detailed 3D Model", 3500],
-          ["Product Visualization", 3000],
-          ["Simple 3D Animation", 4000],
-          ["Character Animation", 5000],
-          ["3D Promotional Animation", 8000, 15000],
-        ],
-        extras: [],
-      },
-      {
-        id: "video",
-        name: "Video editing and motion graphics",
-        items: [
-          ["Basic Short Reel", 799],
-          ["Professional Reel", 1499],
-          ["Cinematic Reel", 2999],
-          ["YouTube Video Editing", 2499],
-          ["Motion Graphics Video", 3999],
-          ["Promotional Video", 4999, 8999],
-          ["Color Grading", 1500],
-          ["Logo Animation", 2000],
-        ],
-        extras: [],
-      },
-    ];
-    var DISC = {
-      none: { p: 0, label: "No discount" },
-      new: { p: 10, cap: 2000, label: "New client, 10% (up to ₹2,000)" },
-      two: { p: 5, label: "Two services together, 5%" },
-      three: { p: 10, label: "Three services together, 10%" },
-      returning: { p: 5, label: "Returning client, 5%" },
-      referral: { p: 5, label: "Referral, 5% on next project" },
-      student: { p: 10, label: "Eligible student project, 10%" },
-    };
-    var idx = {},
-      picked = [],
-      prTabs = $("#pr-tabs"),
-      prList = $("#pr-list"),
-      curTab = "web";
-    function fmt(n) {
-      return "₹" + Math.round(n).toLocaleString("en-IN");
-    }
-    PR.forEach(function (c) {
-      [
-        ["p", c.items],
-        ["e", c.extras],
-      ].forEach(function (g) {
-        g[1].forEach(function (it, i) {
-          idx[c.id + ":" + g[0] + i] = {
-            key: c.id + ":" + g[0] + i,
-            cat: c.id,
-            catName: c.name,
-            name: it[0],
-            lo: it[1],
-            hi: it[2] || it[1],
-            open: it[3] === "+",
-            m: it[3] === "m",
-          };
-        });
-      });
-    });
-    function priceText(it) {
-      if (it.m) return fmt(it.lo) + "/month";
-      if (it.hi !== it.lo)
-        return fmt(it.lo) + " – " + fmt(it.hi) + (it.open ? "+" : "");
-      return fmt(it.lo) + (it.open ? "+" : "");
-    }
-    PR.forEach(function (c, i) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "fchip";
-      b.dataset.t = c.id;
-      b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
-      b.innerHTML =
-        esc(c.name.split(" ")[0] === "AI" ? "AI" : c.name.split(" and ")[0]) +
-        ' <span class="cnt">' +
-        (c.items.length + c.extras.length) +
-        "</span>";
-      prTabs.appendChild(b);
-      b.addEventListener("click", function () {
-        showTab(c.id);
-      });
-    });
-    function rowHTML(it, n) {
-      var on = picked.indexOf(it.key) > -1;
-      return (
-        '<label class="pr-row' +
-        (on ? " is-on" : "") +
-        '" style="--i:' +
-        n +
-        '"><input type="checkbox" data-k="' +
-        it.key +
-        '"' +
-        (on ? " checked" : "") +
-        '><span class="pr-name">' +
-        esc(it.name) +
-        '</span><span class="pr-price">' +
-        priceText(it) +
-        '</span><span class="ico2"><span class="a"><i data-lucide="plus"></i></span><span class="b"><i data-lucide="check"></i></span></span></label>'
-      );
-    }
-    function showTab(id) {
-      var c = PR.filter(function (x) {
-        return x.id === id;
-      })[0];
-      if (!c) return;
-      curTab = id;
-      $$("#pr-tabs .fchip").forEach(function (b) {
-        b.setAttribute("aria-pressed", b.dataset.t === id ? "true" : "false");
-      });
-      var h0 = prList.offsetHeight,
-        n = 0,
-        html =
-          '<h3 class="pr-h">' +
-          esc(c.name) +
-          '</h3><p class="pr-sub">Starting prices. Tick any item to add it to your estimate.</p>';
-      html +=
-        '<p class="pr-group mono">' +
-        (c.extras.length ? "Packages" : "Price list") +
-        "</p>";
-      c.items.forEach(function (it, i) {
-        html += rowHTML(idx[id + ":p" + i], n++);
-      });
-      if (c.extras.length) {
-        html += '<p class="pr-group mono">Add-ons</p>';
-        c.extras.forEach(function (it, i) {
-          html += rowHTML(idx[id + ":e" + i], n++);
-        });
-      }
-      prList.innerHTML = html;
-      icons();
-      var h1 = prList.offsetHeight;
-      if (!reduce && h0 && h0 !== h1) {
-        prList.style.overflow = "clip";
-        var a = prList.animate([{ height: h0 + "px" }, { height: h1 + "px" }], {
-          duration: 600,
-          easing: ease,
-        });
-        a.finished
-          .catch(function () {})
-          .then(function () {
-            prList.style.overflow = "";
-          });
-      }
-    }
-    function calc() {
-      var lo = 0,
-        hi = 0,
-        open = false,
-        mo = 0,
-        cats = {},
-        list = [];
-      picked.forEach(function (k) {
-        var it = idx[k];
-        cats[it.cat] = 1;
-        list.push(it);
-        if (it.m) mo += it.lo;
-        else {
-          lo += it.lo;
-          hi += it.hi;
-          if (it.open) open = true;
-        }
-      });
-      var d = DISC[$("#disc").value] || DISC.none;
-      function off(v) {
-        var x = (v * d.p) / 100;
-        return Math.round(d.cap ? Math.min(x, d.cap) : x);
-      }
-      var dlo = off(lo),
-        dhi = off(hi);
-      return {
-        lo: lo - dlo,
-        hi: hi - dhi,
-        rawLo: lo,
-        rawHi: hi,
-        dlo: dlo,
-        dhi: dhi,
-        open: open,
-        mo: mo,
-        cats: Object.keys(cats).length,
-        list: list,
-        d: d,
-        oneTime: list.some(function (i) {
-          return !i.m;
-        }),
-      };
-    }
-    function sumText(r) {
-      if (!r.oneTime) return "No one-time cost";
-      if (r.lo === r.hi && !r.open) return fmt(r.lo);
-      return fmt(r.lo) + " – " + fmt(r.hi) + (r.open ? "+" : "");
-    }
-    function updateEst() {
-      var r = calc(),
-        has = picked.length > 0;
-      $("#est-body").classList.toggle("open", has);
-      $("#est-empty").hidden = has;
-      $("#est-items").innerHTML = r.list
-        .map(function (it) {
-          return (
-            "<li><span>" +
-            esc(it.name) +
-            '<br><span class="muted">' +
-            priceText(it) +
-            '</span></span><button class="rm" type="button" data-rm="' +
-            it.key +
-            '" aria-label="Remove ' +
-            esc(it.name) +
-            '"><i data-lucide="x"></i></button></li>'
-          );
-        })
-        .join("");
-      $("#est-sum").textContent = sumText(r);
-      var sub = [];
-      if (r.dlo > 0)
-        sub.push(
-          "After " +
-            r.d.label.toLowerCase() +
-            ", before discount " +
-            (r.rawLo === r.rawHi && !r.open
-              ? fmt(r.rawLo)
-              : fmt(r.rawLo) + " – " + fmt(r.rawHi) + (r.open ? "+" : "")),
-        );
-      if (r.mo > 0) sub.push("Plus " + fmt(r.mo) + "/month for maintenance");
-      $("#est-sub").textContent = sub.join(". ");
-      var hint = $("#est-hint");
-      if ($("#disc").value === "none" && r.cats >= 2) {
-        hint.hidden = false;
-        hint.textContent =
-          r.cats >= 3
-            ? "Your picks span three or more services, so the 10% three-service discount may apply."
-            : "Your picks span two services, so the 5% two-service discount may apply.";
-      } else hint.hidden = true;
-      icons();
-    }
-    function syncRows() {
-      $$(".pr-row", prList).forEach(function (row) {
-        var inp = $("input", row),
-          on = picked.indexOf(inp.dataset.k) > -1;
-        inp.checked = on;
-        row.classList.toggle("is-on", on);
-      });
-    }
-    prList.addEventListener("change", function (e) {
-      var inp = e.target.closest("input[data-k]");
-      if (!inp) return;
-      var k = inp.dataset.k,
-        i = picked.indexOf(k);
-      if (inp.checked && i < 0) picked.push(k);
-      else if (!inp.checked && i > -1) picked.splice(i, 1);
-      inp.closest(".pr-row").classList.toggle("is-on", inp.checked);
-      updateEst();
-    });
-    $("#est-items").addEventListener("click", function (e) {
-      var rm = e.target.closest("[data-rm]");
-      if (!rm) return;
-      var i = picked.indexOf(rm.dataset.rm);
-      if (i > -1) picked.splice(i, 1);
-      syncRows();
-      updateEst();
-    });
-    $("#disc").addEventListener("change", updateEst);
-    $("#est-clear").addEventListener("click", function () {
-      picked = [];
-      syncRows();
-      updateEst();
-    });
-    function selectionText() {
-      if (!picked.length) return "";
-      var r = calc(),
-        t =
-          "\n\nSelected from the price list:\n" +
-          r.list
-            .map(function (it) {
-              return "- " + it.name + ", " + priceText(it);
-            })
-            .join("\n");
-      t += "\nEstimated starting total: " + sumText(r);
-      if (r.dlo > 0) t += "\nDiscount: " + r.d.label;
-      if (r.mo > 0) t += "\nMaintenance: " + fmt(r.mo) + "/month";
-      return t + "\nThese are starting prices, not a final quote.";
-    }
-    $("#est-add").addEventListener("click", function () {
-      var cats = {};
-      picked.forEach(function (k) {
-        cats[idx[k].cat] = 1;
-      });
-      Object.keys(cats).forEach(function (c) {
-        var chip = $('#svcs input[value="' + c + '"]');
-        if (chip) chip.checked = true;
-      });
-      $("#svcs").classList.remove("bad");
-      $("#contact").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-    });
-    document.addEventListener("click", function (e) {
-      var p = e.target.closest("[data-price]");
-      if (p) {
-        showTab(p.dataset.price);
-        $("#pricing").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    return;
+  }
+
+  var originalHTML = submitBtn.innerHTML;
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Sending...";
+
+  try {
+    var data = new FormData(form);
+
+    data.append("_subject", "New MOLTATE Project Request");
+
+    var response = await fetch(form.action, {
+      method: "POST",
+      body: data,
+      headers: {
+        Accept: "application/json"
       }
     });
-    var panelKeys = {
-      "p-desktop": "desktop",
-      "p-web": "web",
-      "p-ai": "ai",
-      "p-3d": "3d",
-      "p-video": "video",
-      "p-game": "game",
-    };
-    Object.keys(panelKeys).forEach(function (pid) {
-      var side = $("#" + pid + " .acc-side");
-      if (!side) return;
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "lnk";
-      b.dataset.price = panelKeys[pid];
-      b.innerHTML =
-        'See prices <span class="arr"><i data-lucide="arrow-up-right"></i></span>';
-      side.insertBefore(b, side.querySelector("[data-ask]"));
-    });
-    var termsEl = $("#terms"),
-      termsBtn = $("#terms-btn");
-    termsBtn.addEventListener("click", function () {
-      var on = !$("#terms-body").classList.contains("open");
-      $("#terms-body").classList.toggle("open", on);
-      termsEl.classList.toggle("is-on", on);
-      termsBtn.setAttribute("aria-expanded", on ? "true" : "false");
-    });
+
+    if (!response.ok) {
+      throw new Error("Submission failed");
+    }
+
+    form.reset();
+
+    errList.innerHTML =
+      "<li>Your request has been sent successfully</li>";
+
+    errBox.classList.add("open", "success");
+
+  } catch (error) {
+    errList.innerHTML =
+      "<li>Unable to send your request. Please try again.</li>";
+
+    errBox.classList.add("open");
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = originalHTML;
+  }
+});
+
     showTab("web");
     updateEst();
 
