@@ -866,6 +866,58 @@
     gap: clamp(12px, 1.6vw, 24px);
     margin-top: 24px;
   }
+  .project-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+
+  background: var(--accent);
+  color: #fff;
+
+  border: 1px solid var(--accent);
+  border-radius: 0px;
+
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.sh-project-link {
+  display: inline-flex;
+  width: fit-content;
+  margin: 16px 0 24px;
+  position: relative;
+  z-index: 3;
+}
+
+/* Hover effect */
+.project-link:hover {
+  background: transparent;
+  color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(255, 0, 0, 0.2);
+}
+
+/* Click / pressed effect */
+.project-link:active {
+  transform: translateY(0) scale(0.94);
+  box-shadow: none;
+}
+
+/* Keyboard focus */
+.project-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
   .card {
     grid-column: span var(--span, 12);
     display: flex;
@@ -3164,12 +3216,22 @@
             Instagram.
           </p>
           <div class="links">
+            </a>
+            <a
+              class="lnk"
+              href="mailto:mrinmoyrbo@gmail.com"
+              target="_blank"
+              rel="noopener"
+              >email: mrinmoyrbo@gmail.com
+              <span class="arr"><i data-lucide="arrow-up-right"></i></span
+            ></a>
+</a>
             <a
               class="lnk"
               href="https://www.instagram.com/moltate_dev/"
               target="_blank"
               rel="noopener"
-              >Instagram @moltate_dev
+              >Instagram: @moltate_dev
               <span class="arr"><i data-lucide="arrow-up-right"></i></span
             ></a>
             <a
@@ -3177,7 +3239,7 @@
               href="https://github.com/MoltateCodes"
               target="_blank"
               rel="noopener"
-              >GitHub MoltateCodes
+              >GitHub: MoltateCodes
               <span class="arr"><i data-lucide="arrow-up-right"></i></span
             ></a>
           </div>
@@ -3357,13 +3419,16 @@
       </div>
       <div>
         <h4 class="mono">Social</h4>
+        <a href="mailto:mrinmoyrbo@gmail.com.com">
+  EMAIL:  mrinmoyrbo@gmail.com
+</a>
         <a href="https://github.com/MoltateCodes" target="_blank" rel="noopener"
-          >GitHub, MoltateCodes</a
+          >GitHub: MoltateCodes</a
         ><a
           href="https://www.instagram.com/moltate_dev/"
           target="_blank"
           rel="noopener"
-          >Instagram, @moltate_dev</a
+          >Instagram: @moltate_dev</a
         >
       </div>
       <div>
@@ -3461,17 +3526,12 @@ function watchImages(root) {
         cat: "AI / Desktop software",
         title: "AiSoftwareChat",
         image: "assets/project images/ai-chat.png",
+        link: "https://github.com/MoltateCodes/AiSoftwareChat",
         desc: "A locally running AI chatbot for Windows with character personalities and a memory system.",
         objective:
           "A personalised AI companion app with multiple characters, different personalities and long-term conversational memory.",
         tech: ["C#", "WPF", ".NET", "Node.js", "Ollama", "JSON"],
-        facts: [
-          ["Category", "AI / Desktop software"],
-          ["Frontend", "C# WPF"],
-          ["Backend", "Node.js"],
-          ["Models", "Local, through Ollama"],
-          ["Memory", "JSON-based storage"],
-        ],
+        facts: [],
         points: [
           "Desktop chatbot interface built with WPF",
           "Local AI model integration through Ollama",
@@ -3497,12 +3557,7 @@ function watchImages(root) {
         objective:
           "To explore how artificial intelligence and computer vision can support automated surface inspection and damage identification.",
         tech: ["Python", "YOLO", "OpenCV", "Roboflow", "TensorFlow", "Keras"],
-        facts: [
-          ["Category", "AI / Computer vision"],
-          ["Dataset", "About 1,078 images"],
-          ["Source", "Frames from video footage"],
-          ["Status", "Detection tested with a trained model"],
-        ],
+        facts: [],
         points: [
           "Video frame extraction and dataset preparation",
           "Image cleaning, annotation and bounding box labelling",
@@ -3529,10 +3584,7 @@ function watchImages(root) {
         objective:
           "To develop a web-based platform focused on programming and coding activities.",
         tech: ["HTML", "CSS", "JavaScript"],
-        facts: [
-          ["Category", "Web development"],
-          ["Stack", "HTML, CSS, JavaScript"],
-        ],
+        facts: [],
         points: [
           "Coding-oriented interfaces",
           "Programming-related content",
@@ -3551,10 +3603,7 @@ function watchImages(root) {
         objective:
           "To build a professional online presence where visitors can explore my skills, creative work, services, and development projects.",
         tech: ["HTML", "CSS", "JavaScript"],
-        facts: [
-          ["Category", "Web development"],
-          ["Stage", "Completed"],
-        ],
+        facts: [],
         points: [
           "Personal introduction and professional profile",
           "Project portfolio and showcase",
@@ -3570,17 +3619,12 @@ function watchImages(root) {
         cat: "Game / Desktop",
         title: "LostSignal",
         image: "assets/project images/lostsignal01.png",
+        link: "https://youtube.com/shorts/OHPo5r0zF6Y?si=ihRqynLlN_tQaVqy",
         desc: "A first-person survival shooter concept set in an abandoned rainforest.",
         objective:
           "To develop a cinematic first-person survival experience with realistic environments and responsive gameplay mechanics.",
         tech: ["Unity"],
-        facts: [
-          ["Category", "Game development"],
-          ["Engine", "Unity"],
-          ["Genre", "First-person shooter / survival"],
-          ["Mode", "Single-player"],
-          ["Planned levels", "12"],
-        ],
+        facts: [],
         points: [
           "A character lost in an abandoned rainforest survives level by level until a helicopter rescue",
           "Walking, sprinting, crouching and jumping",
@@ -3590,14 +3634,50 @@ function watchImages(root) {
         ],
         art: '<svg viewBox="0 0 320 200" aria-hidden="true"><path class="s-fg" d="M110 132a50 50 0 0 1 100 0"/><path class="s-ln" d="M80 132a80 80 0 0 1 160 0M50 132a110 110 0 0 1 220 0"/><circle class="f-acc" cx="160" cy="132" r="6"/><path class="s-fg" d="M30 164 46 140 62 164M262 164 278 140 294 164"/><path class="s-ln" d="M40 180v10M62 180v10M84 180v10M106 180v10M128 180v10M150 180v10M172 180v10M194 180v10M216 180v10M238 180v10M260 180v10"/><path class="s-acc thick" d="M282 176v14"/></svg>',
       },
+      {
+  id: "futa-pocket",
+  tags: ["video-editing"],
+  cat: "Thumbnail Design",
+  title: "Futa Pocket – Web Series Announcement",
+  image: "assets/project images/futa-pocket-thumbnail.png",
+link: "https://youtu.be/vCTAx4GwcJU?si=tyInR1qeP5QW0Hgn",
+  desc: "A promotional YouTube thumbnail designed for the announcement of Futa Pocket, an upcoming Assamese web series by Black Rose Film.",
+
+  objective:
+    "To create an eye-catching promotional thumbnail that communicates the web series title, highlights its cast, and attracts viewers through bold typography, character composition and vibrant colours.",
+
+  tech: ["Photoshop", "Graphic Design", "Image Compositing", "Typography"],
+
+  facts: [],
+
+  points: [
+    "Promotional thumbnail design for an Assamese web series",
+    "Character cutout and image composition",
+    "Bold title typography and visual hierarchy",
+    "Vibrant red and yellow comic-inspired background",
+    "Cast arrangement and cinematic promotional layout",
+    "16:9 thumbnail composition in 1920 × 1080 resolution",
+  ],
+
+  extraTitle: "Project Credits",
+  extra: [
+    "Production / Channel: Black Rose Film",
+    "Project: Futa Pocket",
+    "Format: Web Series Announcement",
+    "Contribution: Thumbnail design",
+  ],
+
+  art: '<svg viewBox="0 0 320 200" aria-hidden="true"><rect class="s-fg" x="28" y="24" width="264" height="152" rx="8"/><rect class="s-acc" x="45" y="42" width="230" height="116" rx="5"/><path class="s-ln" d="M55 65h210M55 135h210"/><path class="s-fg" d="M95 85h130M115 105h90"/></svg>',
+},
     ];
     var FILTERS = [
-      ["all", "All"],
-      ["ai", "AI"],
-      ["web", "Web"],
-      ["desktop", "Desktop"],
-      ["game", "Game"],
-    ];
+  ["all", "All"],
+  ["ai", "AI"],
+  ["web", "Web"],
+  ["desktop", "Desktop"],
+  ["game", "Game"],
+  ["video-editing", "Video Editing"],
+];
     var byId = {};
     P.forEach(function (p) {
       byId[p.id] = p;
@@ -3612,9 +3692,10 @@ function watchImages(root) {
       });
     }
     P.forEach(function (p, i) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "card";
+      var b = document.createElement("div");
+b.className = "card";
+b.setAttribute("role", "button");
+b.setAttribute("tabindex", "0");
       b.dataset.tags = p.tags.join(" ");
       b.dataset.id = p.id;
       b.setAttribute("data-r", i % 2 ? "right" : "left");
@@ -3634,15 +3715,34 @@ function watchImages(root) {
         esc(p.title) +
         '</span><span class="cdesc" style="--d:2">' +
         esc(p.desc) +
-        '</span><span class="cfoot mono" style="--d:3"><span>View details</span><span class="arr"><i data-lucide="arrow-up-right"></i></span></span></span>';
+        '<span class="cfoot mono" style="--d:3">' +
+(p.link
+  ? '<a class="project-link" href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer">View Details</a>'
+  : '<span>View Details</span>') +
+'<span class="arr"><i data-lucide="arrow-up-right"></i></span></span></span>';
       grid.appendChild(b);
 watchImages(b);
 
-b.addEventListener("click", function () {
-        openSheet(p.id, b);
-      });
-    });
-    var cards = $$(".card", grid);
+
+
+b.addEventListener("click", function (e) {
+  if (e.target.closest(".project-link")) return;
+  openSheet(p.id, b);
+});
+
+b.addEventListener("keydown", function (e) {
+  if (e.target !== b) return;
+
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    openSheet(p.id, b);
+  }
+});
+
+}); // Closes P.forEach()
+
+var cards = $$(".card", grid);
+
     FILTERS.forEach(function (f, i) {
       var n =
         f[0] === "all"
@@ -3874,7 +3974,8 @@ b.addEventListener("click", function () {
             esc(f[1]) +
             "</dd></div>"
           );
-        })
+        }
+        )
         .join("");
       $("#sheet-kind").textContent =
         "Project P/0" + (i + 1) + " of 0" + P.length;
@@ -3918,11 +4019,16 @@ b.addEventListener("click", function () {
         '</div><aside class="sh-r"><div class="sh-art sd" ' +
         s() +
         ">" +
+        
         (p.image
           ? '<img src="' + p.image + '" alt="' + esc(p.title) + '">'
           : p.art) +
-        facts +
-        '</dl><div class="tech sd" ' +
+        '</div>' +
+                (p.link
+          ? '<a class="btn primary project-link sh-project-link" href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer">VIEW PROJECT ↗</a>'
+          : '') +
+
+        '<div class="tech sd" ' +
         s() +
         ">" +
         p.tech
